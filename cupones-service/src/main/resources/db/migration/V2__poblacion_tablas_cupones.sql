@@ -1,0 +1,5 @@
+INSERT INTO cupones (codigo, descripcion, porcentaje_descuento, monto_fijo_descuento, fecha_expiracion, activo, uso_maximo) VALUES
+                                                                                                                                ('COMPLETO10', '10% de descuento en cualquier completo', 10.00, NULL, '2026-12-31', TRUE, 100),
+                                                                                                                                ('BIENVENIDO', 'Descuento de $500 en primera compra', NULL, 500.00, '2026-06-30', TRUE, 1),
+                                                                                                                                ('DUOC2026', '15% de descuento para alumnos DUOC', 15.00, NULL, '2026-08-15', TRUE, 50),
+                                                                                                                                ('VESPERTINO', 'Descuento de $1000 después de las 20 hrs', NULL, 1000.00, '2026-12-31', TRUE, 200);

@@ -3,13 +3,12 @@ package cl.carrito.usuarios_service.repository;
 import cl.carrito.usuarios_service.model.Cliente;
 import org.springframework.data.jpa.repository.JpaRepository;
 import org.springframework.stereotype.Repository;
-
-import java.util.List;
+import java.util.Optional;
 
 @Repository
 public interface ClienteRepository extends JpaRepository<Cliente, Long> {
 
-    List<Cliente> findByPuntosAcumuladosGreaterThan(Integer puntos);
+    Optional<Cliente> findByRut(String rut);
 
-    boolean existsByRut(String rut);
+    Optional<Cliente> findByUsuarioId(Long usuarioId);
 }

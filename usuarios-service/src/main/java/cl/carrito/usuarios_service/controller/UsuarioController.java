@@ -1,45 +1,39 @@
 package cl.carrito.usuarios_service.controller;
 
-import cl.carrito.usuarios_service.model.Usuario;
+
+import cl.carrito.usuarios_service.dto.UsuarioDTO;
 import cl.carrito.usuarios_service.service.UsuarioService;
+import lombok.RequiredArgsConstructor;
+import org.springframework.http.HttpStatus;
 import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.annotation.*;
-
 import java.util.List;
 
 @RestController
 @RequestMapping("/api/usuarios")
+@RequiredArgsConstructor
 public class UsuarioController {
 
     private final UsuarioService service;
 
-    public UsuarioController(UsuarioService service) {
-        this.service = service;
-    }
-
     @GetMapping
-    public ResponseEntity<List<Usuario>> listar() {
-        return ResponseEntity.ok(service.listar());
+    public ResponseEntity<List<UsuarioDTO>> listar() {
+        return ResponseEntity.ok(service.listarTodos());
     }
 
-    @GetMapping("/{id}")
-    public ResponseEntity<Usuario> buscar(@PathVariable Long id) {
-        return ResponseEntity.ok(service.buscar(id));
+    @GetMapping("/{email}")
+    public ResponseEntity<UsuarioDTO> obtenerPorEmail(@PathVariable String email) {
+        return ResponseEntity.ok(service.obtenerPorEmail(email));
     }
 
     @PostMapping
-    public ResponseEntity<Usuario> guardar(@RequestBody Usuario usuario) {
-        return ResponseEntity.ok(service.guardar(usuario));
+    public ResponseEntity<UsuarioDTO> crear(@RequestBody UsuarioDTO usuario) {
+        return new ResponseEntity<>(service.crear(usuario), HttpStatus.CREATED);
     }
 
     @DeleteMapping("/{id}")
     public ResponseEntity<Void> eliminar(@PathVariable Long id) {
         service.eliminar(id);
         return ResponseEntity.noContent().build();
-    }
-
-    @GetMapping("/rol/{rol}")
-    public ResponseEntity<List<Usuario>> usuariosRol(@PathVariable String rol) {
-        return ResponseEntity.ok(service.buscarPorRol(rol));
     }
 }

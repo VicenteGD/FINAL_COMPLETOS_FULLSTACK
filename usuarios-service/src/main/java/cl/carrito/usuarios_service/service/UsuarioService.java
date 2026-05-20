@@ -1,37 +1,54 @@
 package cl.carrito.usuarios_service.service;
 
+import cl.carrito.usuarios_service.dto.UsuarioDTO;
+import cl.carrito.usuarios_service.exception.RecursoNoEncontradoException;
 import cl.carrito.usuarios_service.model.Usuario;
 import cl.carrito.usuarios_service.repository.UsuarioRepository;
+import lombok.RequiredArgsConstructor;
 import org.springframework.stereotype.Service;
-
 import java.util.List;
+import java.util.stream.Collectors;
 
 @Service
+@RequiredArgsConstructor
 public class UsuarioService {
 
-    private final UsuarioRepository repository;
+    private final UsuarioRepository usuarioRepository;
 
-    public UsuarioService(UsuarioRepository repository) {
-        this.repository = repository;
+    private UsuarioDTO toDTO(Usuario u) {
+        UsuarioDTO dto = new UsuarioDTO();
+        dto.setId(u.getId());
+        dto.setEmail(u.getEmail());
+        dto.setRol(u.getRol());
+        dto.setActivo(u.getActivo());
+        return dto;
     }
 
-    public List<Usuario> listar() {
-        return repository.findAll();
+    public List<UsuarioDTO> listarTodos() {
+        return usuarioRepository.findAll().stream()
+                .map(this::toDTO)
+                .collect(Collectors.toList());
     }
 
-    public Usuario buscar(Long id) {
-        return repository.findById(id).orElse(null);
+    public UsuarioDTO obtenerPorEmail(String email) {
+        return usuarioRepository.findByEmail(email)
+                .map(this::toDTO)
+                .orElseThrow(() -> new RecursoNoEncontradoException("Usuario no encontrado con email: " + email));
     }
 
-    public Usuario guardar(Usuario usuario) {
-        return repository.save(usuario);
+    public UsuarioDTO crear(UsuarioDTO dto) {
+        Usuario usuario = new Usuario();
+        usuario.setEmail(dto.getEmail());
+        usuario.setPassword("temp123");
+        usuario.setRol(dto.getRol());
+        usuario.setActivo(true);
+        return toDTO(usuarioRepository.save(usuario));
     }
 
     public void eliminar(Long id) {
-        repository.deleteById(id);
-    }
-
-    public List<Usuario> buscarPorRol(String rol) {
-        return repository.findByRol(rol);
+        if (!usuarioRepository.existsById(id)) {
+            throw new RecursoNoEncontradoException("Usuario no encontrado con id: " + id);
+        }
+        usuarioRepository.deleteById(id);
     }
 }

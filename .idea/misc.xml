@@ -5,7 +5,23 @@
     <option name="originalFiles">
       <list>
         <option value="$PROJECT_DIR$/pedidos-service/pom.xml" />
+        <option value="$PROJECT_DIR$/api-gateway/pom.xml" />
+        <option value="$PROJECT_DIR$/catalogo-service/pom.xml" />
+        <option value="$PROJECT_DIR$/config-server/pom.xml" />
+        <option value="$PROJECT_DIR$/eureka-server/pom.xml" />
+        <option value="$PROJECT_DIR$/inventario-service/pom.xml" />
+        <option value="$PROJECT_DIR$/pagos-service/pom.xml" />
+        <option value="$PROJECT_DIR$/productos-service/pom.xml" />
+        <option value="$PROJECT_DIR$/usuarios-service/pom.xml" />
+        <option value="$PROJECT_DIR$/delivery-service/pom.xml" />
+        <option value="$PROJECT_DIR$/proveedores-service/pom.xml" />
+        <option value="$PROJECT_DIR$/cupones-service/pom.xml" />
       </list>
+    </option>
+    <option name="ignoredFiles">
+      <set>
+        <option value="$PROJECT_DIR$/productos-service/pom.xml" />
+      </set>
     </option>
   </component>
   <component name="ProjectRootManager" version="2" languageLevel="JDK_25" default="true" project-jdk-name="ms-25" project-jdk-type="JavaSDK">

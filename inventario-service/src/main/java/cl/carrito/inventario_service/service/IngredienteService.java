@@ -1,5 +1,6 @@
 package cl.carrito.inventario_service.service;
 
+import cl.carrito.inventario_service.exception.RecursoNoEncontradoException;
 import cl.carrito.inventario_service.model.Ingrediente;
 import cl.carrito.inventario_service.repository.IngredienteRepository;
 import org.springframework.stereotype.Service;
@@ -20,7 +21,8 @@ public class IngredienteService {
     }
 
     public Ingrediente buscar(Long id) {
-        return repository.findById(id).orElse(null);
+        return repository.findById(id)
+                .orElseThrow(() -> new RecursoNoEncontradoException("Ingrediente no encontrado con id: " + id));
     }
 
     public Ingrediente guardar(Ingrediente ingrediente) {
@@ -28,6 +30,9 @@ public class IngredienteService {
     }
 
     public void eliminar(Long id) {
+        if (!repository.existsById(id)) {
+            throw new RecursoNoEncontradoException("Ingrediente no encontrado con id: " + id);
+        }
         repository.deleteById(id);
     }
 

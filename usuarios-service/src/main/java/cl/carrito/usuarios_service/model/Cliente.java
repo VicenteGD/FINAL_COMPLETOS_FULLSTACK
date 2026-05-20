@@ -1,28 +1,31 @@
 package cl.carrito.usuarios_service.model;
 
 import jakarta.persistence.*;
-import lombok.*;
+import lombok.AllArgsConstructor;
+import lombok.Data;
+import lombok.NoArgsConstructor;
 
 @Entity
 @Table(name = "clientes")
-@Getter
-@Setter
-@NoArgsConstructor
 @AllArgsConstructor
-@Builder
+@NoArgsConstructor
+@Data
 public class Cliente {
-
     @Id
     @GeneratedValue(strategy = GenerationType.IDENTITY)
-    @Column(name = "id_cliente")
-    private Long idCliente;
+    private Long id;
 
-    @Column(nullable = false, unique = true)
+    @Column(unique = true, nullable = false)
     private String rut;
 
-    @Column(name = "nombre_completo")
-    private String nombreCompleto;
+    @Column(nullable = false)
+    private String nombre;
 
-    @Column(name = "puntos_acumulados")
-    private Integer puntosAcumulados;
+    private String telefono;
+
+    private String direccion;
+
+    @OneToOne
+    @JoinColumn(name = "usuario_id", unique = true)
+    private Usuario usuario;
 }

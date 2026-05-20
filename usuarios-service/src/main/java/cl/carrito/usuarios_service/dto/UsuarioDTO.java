@@ -1,17 +1,11 @@
 package cl.carrito.usuarios_service.dto;
 
-import lombok.*;
+import lombok.Data;
 
-@Getter
-@Setter
-@NoArgsConstructor
-@AllArgsConstructor
-@Builder
+@Data
 public class UsuarioDTO {
-
-    private String username;
-
-    private String passwordHash;
-
+    private Long id;
+    private String email;
     private String rol;
+    private Boolean activo;
 }

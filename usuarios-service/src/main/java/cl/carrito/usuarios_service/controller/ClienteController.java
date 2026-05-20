@@ -1,45 +1,39 @@
 package cl.carrito.usuarios_service.controller;
 
-import cl.carrito.usuarios_service.model.Cliente;
+import cl.carrito.usuarios_service.dto.ClienteDTO;
 import cl.carrito.usuarios_service.service.ClienteService;
+import lombok.RequiredArgsConstructor;
+import org.springframework.http.HttpStatus;
 import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.annotation.*;
-
 import java.util.List;
 
 @RestController
 @RequestMapping("/api/clientes")
+@RequiredArgsConstructor
 public class ClienteController {
 
     private final ClienteService service;
 
-    public ClienteController(ClienteService service) {
-        this.service = service;
-    }
-
     @GetMapping
-    public ResponseEntity<List<Cliente>> listar() {
-        return ResponseEntity.ok(service.listar());
+    public ResponseEntity<List<ClienteDTO>> listar() {
+        return ResponseEntity.ok(service.listarTodos());
     }
 
-    @GetMapping("/{id}")
-    public ResponseEntity<Cliente> buscar(@PathVariable Long id) {
-        return ResponseEntity.ok(service.buscar(id));
+    @GetMapping("/rut/{rut}")
+    public ResponseEntity<ClienteDTO> obtenerPorRut(@PathVariable String rut) {
+        ClienteDTO cliente = service.obtenerPorRut(rut);
+        return cliente != null ? ResponseEntity.ok(cliente) : ResponseEntity.notFound().build();
     }
 
     @PostMapping
-    public ResponseEntity<Cliente> guardar(@RequestBody Cliente cliente) {
-        return ResponseEntity.ok(service.guardar(cliente));
+    public ResponseEntity<ClienteDTO> crear(@RequestBody ClienteDTO cliente) {
+        return new ResponseEntity<>(service.crear(cliente), HttpStatus.CREATED);
     }
 
     @DeleteMapping("/{id}")
     public ResponseEntity<Void> eliminar(@PathVariable Long id) {
         service.eliminar(id);
         return ResponseEntity.noContent().build();
-    }
-
-    @GetMapping("/puntos/{puntos}")
-    public ResponseEntity<List<Cliente>> clientesConPuntos(@PathVariable Integer puntos) {
-        return ResponseEntity.ok(service.clientesConPuntos(puntos));
     }
 }
